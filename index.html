@@ -269,10 +269,11 @@ function rList(){const L=S.items.filter(i=>i.d.slice(0,7)==S.m&&(S.f<0||i.k==S.f
 const tot=S.f<0?sum(L):kt(L)[S.f];
 return`${yl()}${mnav()}<div class="chips"><button data-a="f" data-f="-1" class="${S.f<0?"a":""}">Todas</button>${S.kids.map((k,x)=>`<button data-a="f" data-f="${x}" class="${S.f==x?"a":""}">${esc(k.n)}</button>`).join("")}</div>
 <div class="tot" style="margin:0 0 14px"><small class="l">Total</small><b>${E(tot)}</b></div>${L.length?`<div class="pn">${L.map(row).join("")}</div>`:`<div class="empty">Sem despesas neste mês.</div>`}`}
+const PC2=["#F6B8C8","#F9C99B","#F7E3A1","#C9E4A8","#A8DDBB","#A5DDD6","#A9D4F0","#B7C5F2","#CDBAF0","#E8B9EA","#F2B5D6","#D5C7B0"];
 function rRes(){const L=S.items.filter(i=>i.d.slice(0,4)==S.yr),mt=MS.map((_,m)=>sum(L.filter(i=>+i.d.slice(5,7)==m+1))),mx=Math.max(...mt,1),t=kt(L),tm=Math.max(...t,1);
 return`<h1>Resumo</h1>${yrBar()}
 <div class="tot" style="margin:0"><small class="l">Total do ano</small><b>${E(sum(L))}</b></div>
-<div class="sec">Por mês</div><div class="pn" style="padding:16px 10px"><div class="bars">${mt.map((v,m)=>`<div class="bc"><div class="tk"><i style="height:${v/mx*100}%"></i></div><span>${MS[m].slice(0,1)}</span></div>`).join("")}</div></div>
+<div class="sec">Por mês</div><div class="pn" style="padding:16px 10px"><div class="bars">${mt.map((v,m)=>`<div class="bc"><div class="tk"><i style="height:${v/mx*100}%;background:${PC2[m]}"></i></div><span>${MS[m].slice(0,1)}</span></div>`).join("")}</div></div>
 <div class="sec">Por criança</div><div class="pn">${S.kids.map((k,x)=>br(esc(k.n),t[x],tm,k.c)).join("")}</div>
 <div class="sec">Por categoria</div>${catRows(L)}
 <div class="sec">Por estado</div>${stCards(L)}`}
@@ -282,7 +283,7 @@ function rDash(){const k=S.df==null?-1:S.df,A=i=>k<0?i.a:sh(i,k),Y=S.items.filte
 mo=m=>P.filter(i=>+i.d.slice(5,7)==m+1),mt=MS.map((_,m)=>mo(m).reduce((s,i)=>s+A(i),0)),T=mt.reduce((a,b)=>a+b,0),nw=new Date(),nm=S.yr==nw.getFullYear()?nw.getMonth()+1:12,
 cs=CATS.map((c,x)=>{const B=P.filter(i=>i.c==x);return{x,v:B.reduce((s,i)=>s+A(i),0),n:B.length}}).filter(q=>q.v>0).sort((a,b)=>b.v-a.v),
 X=i=>i*26.6+13,mx=Math.max(...mt,1),lb=i=>`<text x="${X(i)}" y="124" text-anchor="middle">${MS[i].slice(0,3)}</text>`,
-bars=mt.map((v,i)=>{const h=v/mx*96;return`<rect x="${X(i)-9}" y="${106-h}" width="18" height="${h}" rx="4" fill="var(--g)"/>`+lb(i)}).join(""),
+bars=mt.map((v,i)=>{const h=v/mx*96;return`<rect x="${X(i)-9}" y="${106-h}" width="18" height="${h}" rx="4" fill="${PC2[i]}"/>`+lb(i)}).join(""),
 stk=MS.map((_,i)=>{let y=106;return CATS.map((c,x)=>{const v=mo(i).filter(j=>j.c==x).reduce((s,j)=>s+A(j),0);if(!v)return"";const h=v/mx*96;y-=h;return`<rect x="${X(i)-9}" y="${y}" width="18" height="${h}" rx="2" fill="${CC[x]}"/>`}).join("")+lb(i)}).join(""),
 cum=[];let c=0;mt.slice(0,nm).forEach(v=>{c+=v;cum.push(c)});
 const cx=Math.max(c,1),pts=cum.map((v,i)=>X(i).toFixed(1)+","+(106-v/cx*96).toFixed(1)),lx=cum.length?X(cum.length-1).toFixed(1):0,
@@ -361,12 +362,11 @@ HELP.forEach(s=>{nd(20);f(1,15,[63,127,200]);doc.text(cl(s[0]),14,y);y+=8;
 s[1].forEach(l=>{if(l.startsWith("## ")){nd(14);y+=2;f(1,11,[20,20,20]);doc.text(cl(l.slice(3)),14,y);y+=6}else{const b=l.startsWith("- "),t=cl(b?l.slice(2):l),ln=doc.splitTextToSize(t,b?172:182);f(0,10,[40,40,40]);ln.forEach((x,i)=>{nd(6);if(b&&i==0){doc.setFillColor(63,127,200);doc.circle(16.5,y-1.2,.8,"F")}doc.text(x,b?21:14,y);y+=5.2});y+=b?1.2:2.2}});y+=5});
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);f(0,8,[140,140,140]);doc.text("Página "+i+" de "+n,105,290,{align:"center"})}
 await saveAny("Guia Despesas das crianças.pdf",doc.output("arraybuffer"));m.textContent="Exportado."}catch(e){m.textContent=e&&e.name=="AbortError"?"":"Não foi possível exportar"+(e&&e.message?": "+String(e.message).slice(0,80):e&&e.type=="error"?": não foi possível carregar a biblioteca. Verifica a ligação à internet":"")+"."}}
-function rSet(){const h=S.stab=="h";return`<h1>Configurações</h1><div class="sg two" style="margin:2px 0 6px">${[["g","Geral"],["h","Ajuda"]].map(t=>`<button data-a="stab" data-v="${t[0]}" class="${(h?"h":"g")==t[0]?"a":""}">${t[1]}</button>`).join("")}</div>${h?rHelp():rSetG()}<div class="ver">Versão 1.0.1<br>Desenvolvedor: Le Mag</div>`}
-function rSetG(){return`<div class="set"><div class="sec" style="margin-top:8px">Nomes das crianças</div><div class="nr">${S.kids.map((k,x)=>`<input data-a="kn" data-k="${x}" value="${/^Criança \d$/.test(k.n)?"":esc(k.n)}" placeholder="Criança ${x+1}" maxlength="24" aria-label="Nome ${x+1}">`).join("")}</div>
+function rSet(){const h=S.stab=="h";return`<h1>Configurações</h1><div class="sg two" style="margin:14px 0 6px">${[["g","Geral"],["h","Ajuda"]].map(t=>`<button data-a="stab" data-v="${t[0]}" class="${(h?"h":"g")==t[0]?"a":""}">${t[1]}</button>`).join("")}</div>${h?rHelp():rSetG()}<div class="ver">Versão 1.0.1<br>Desenvolvedor: Le Mag</div>`}
+function rSetG(){return`<div class="set"><div class="sec" style="margin-top:30px">Nomes das crianças</div><div class="nr">${S.kids.map((k,x)=>`<input data-a="kn" data-k="${x}" value="${/^Criança \d$/.test(k.n)?"":esc(k.n)}" placeholder="Criança ${x+1}" maxlength="24" aria-label="Nome ${x+1}">`).join("")}</div>
 <div class="sec">Aspeto</div><div class="sg">${[["light","Claro"],["dark","Escuro"],["black","Escuro puro"]].map(t=>`<button data-a="th" data-v="${t[0]}" class="${S.theme==t[0]?"a":""}">${t[1]}</button>`).join("")}</div>
-<div class="sec">Transparência</div><div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="13" height="12" rx="3"/><rect x="8" y="4" width="13" height="12" rx="3"/></svg><div class="gr"><input id="gl" type="range" min="0" max="100" step="1" value="${S.op??25}" aria-label="Transparência"><div class="tk2">${[0,25,50,75,100].map(p=>`<span style="left:calc(26px + (100% - 52px)*${p/100})">${p}</span>`).join("")}</div></div><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="13" height="12" rx="3"/><rect x="8" y="4" width="13" height="12" rx="3"/></svg></div><p class="nt">Transparente deixa ver mais do fundo; opaco aumenta o contraste dos cartões e dos controlos.</p>
-<div class="sec">Exportar</div><div class="sg up"><button data-a="exp" data-t="pdf">PDF</button><button data-a="exp" data-t="xls">EXCEL</button><button data-a="exp" data-t="html">HTML</button></div><p class="nt">Escolhe o formato e depois o local onde guardar o ficheiro.</p><p class="nt" id="em"></p>
-<div class="sec">Dados</div><button class="btn dg" data-a="wipe">Apagar todas as despesas</button></div>`}
+<div class="sec">Transparência</div><div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="13" height="12" rx="3"/><rect x="8" y="4" width="13" height="12" rx="3"/></svg><div class="gr"><input id="gl" type="range" min="0" max="100" step="1" value="${S.op??25}" aria-label="Transparência"><div class="tk2">${[0,25,50,75,100].map(p=>`<span style="left:calc(26px + (100% - 52px)*${p/100})">${p}</span>`).join("")}</div></div><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="13" height="12" rx="3"/><rect x="8" y="4" width="13" height="12" rx="3"/></svg></div><div class="sec">Exportar</div><div class="sg up"><button data-a="exp" data-t="pdf">PDF</button><button data-a="exp" data-t="xls">EXCEL</button><button data-a="exp" data-t="html">HTML</button></div><p class="nt" id="em"></p>
+</div>`}
 const IC={home:"M3 11l9-8 9 8M5 9.5V21h14V9.5",list:"M4 6h16M4 12h16M4 18h16",res:"M5 20V10M12 20V4M19 20v-8",set:"M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6",dash:"M4 4h7v7H4zM13 4h7v4h-7zM13 12h7v8h-7zM4 15h7v5H4z"};
 const TABS=[["home","Início"],["list","Despesas"],["res","Resumo"],["dash","Dashboard"],["set","Config."]];
 const ICN={"l": ["icons/favicon-64.png", "icons/apple-touch-icon.png"], "d": ["icons/favicon-dark-64.png", "icons/apple-touch-icon-dark.png"]};
@@ -454,7 +454,7 @@ else if(a=="save")saveItem(+d.id);
 else if(a=="del"){if(b.dataset.c){(S.items.find(x=>x.id==+d.id)?.f||[]).forEach(x=>fdel(x.id));S.items=S.items.filter(x=>x.id!=+d.id);close();render()}else{b.dataset.c=1;b.textContent="Confirmar"}}
 else if(a=="copy"){const t=$("#bk");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}$("#bm").textContent=ok?"Copiado.":"Seleciona o texto e copia manualmente."}
 else if(a=="rest"){try{const o=JSON.parse($("#bk").value);if(!Array.isArray(o.items))throw 0;S.items=o.items;if(Array.isArray(o.kids)&&o.kids.length==3)S.kids=o.kids;render();$("#bm").textContent="Restaurado."}catch(x){$("#bm").textContent="Texto inválido."}}
-else if(a=="wipe"){if(b.dataset.c){S.items.forEach(i=>(i.f||[]).forEach(x=>fdel(x.id)));S.items=[];render()}else{b.dataset.c=1;b.textContent="Toca outra vez para confirmar"}}});
+});
 const yl=()=>`<h1>Despesas <span class="yl" id="yl">${S.m.slice(0,4)}</span></h1>`;
 let LP,PPT=0;document.addEventListener("pointerdown",e=>{if(e.target.closest("#yl")){document.body.classList.add("lp");clearTimeout(LP);LP=setTimeout(openYears,480)}});
 ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{clearTimeout(LP);if($("#pp").hidden)document.body.classList.remove("lp")}));
