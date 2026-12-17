@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## Versão 1.0.5
+- **Exportar:** ao tocar em PDF, EXCEL ou HTML, a app pede o beneficiário (Todas ou uma criança) e a data (dia, mês e ano). Dia e mês são opcionais; sem eles, exporta o ano inteiro.
+- Os ficheiros exportados (e os dados embutidos para importar) levam só as despesas escolhidas, e o nome inclui a data, por exemplo `Despesas Criança 1 03-2026`.
+- Guia da Ajuda atualizado.
+
 ## Versão 1.0.4
 - **Ícone novo:** ícone azul no modo claro e vermelho nos modos escuro e escuro puro. Ficheiros em `icons/` substituídos.
 - O ícone da app já instalada no ecrã principal só muda se a app for adicionada de novo (o iPhone lê o ícone nesse momento).
