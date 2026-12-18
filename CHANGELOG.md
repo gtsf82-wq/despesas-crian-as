@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Versão 1.0.6
+- **Arquivo de anexos** (ecrã Despesas): todos os anexos ficam organizados automaticamente por criança, ano, mês e categoria da despesa (por exemplo Criança 1, 2026, janeiro, Pensão de Alimentos). Os ficheiros mantêm o nome com que foram anexados; dá para os ver (imagens), abrir e guardar.
+- Guia da Ajuda atualizado.
+
 ## Versão 1.0.5
 - **Exportar:** ao tocar em PDF, EXCEL ou HTML, a app pede o beneficiário (Todas ou uma criança) e a data (dia, mês e ano). Dia e mês são opcionais; sem eles, exporta o ano inteiro.
 - Os ficheiros exportados (e os dados embutidos para importar) levam só as despesas escolhidas, e o nome inclui a data, por exemplo `Despesas Criança 1 03-2026`.
