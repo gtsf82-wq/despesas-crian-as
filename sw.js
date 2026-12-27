@@ -1,7 +1,7 @@
 // Service worker: guarda a aplicação no aparelho para abrir também sem internet.
 // Para forçar a atualização depois de mudares ficheiros, muda o número da versão.
-const V = "despesas-1.0.6";
-const SHELL = ["./", "index.html", "manifest.webmanifest",
+const V = "despesas-1.0.7";
+const SHELL = ["./", "index.html", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png",
   "icons/apple-touch-icon.png", "icons/apple-touch-icon-dark.png",
   "icons/favicon-64.png", "icons/favicon-dark-64.png"];

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Versão 1.0.7
+- **Barra inferior inteligente:** esconde-se quando fazes scroll para baixo e volta a aparecer quando fazes scroll para cima (também no topo, no fim da página e ao tocar num separador).
+- O cartão **Arquivo de anexos** passou para o fim da página Despesas.
+
 ## Versão 1.0.6
 - **Arquivo de anexos** (ecrã Despesas): todos os anexos ficam organizados automaticamente por criança, ano, mês e categoria da despesa (por exemplo Criança 1, 2026, janeiro, Pensão de Alimentos). Os ficheiros mantêm o nome com que foram anexados; dá para os ver (imagens), abrir e guardar.
 - Guia da Ajuda atualizado.
