@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Versão 1.0.12
+- **Categoria "Outros":** ao escolher "Outros" na janela de categoria, o botão transforma-se numa caixa de texto onde escreves a categoria pretendida (confirmas com OK ou Enter). O nome aparece na lista de despesas e no Excel; os totais e gráficos continuam a agrupar em "Outros".
+
 ## Versão 1.0.11
 - **Gráfico de percentagem:** anéis em 2 linhas, ajustados ao cartão (também no PDF exportado).
 - No Resumo e no Dashboard o gráfico é anual ("Participação no total anual"), com o ano e a criança escolhidos. Em Despesas continua mensal.
