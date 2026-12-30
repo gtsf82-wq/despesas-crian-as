@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## Versão 1.0.8
+- **Notificações** (Configurações): lembrete mensal, despesas por pagar, lembrete para registar despesas (dia da semana) e relatório anual, com hora à escolha. Botões Ativar notificações e Enviar teste.
+- **Lembretes no Calendário:** gera um ficheiro .ics para o Calendário do iPhone avisar à hora certa, mesmo com a app fechada.
+- Os avisos da app aparecem quando a app é aberta ou volta ao primeiro plano (iOS 16.4 ou superior, app instalada no ecrã principal).
+- Código das notificações em `nf.js`. Guia da Ajuda atualizado.
+
 ## Versão 1.0.7
 - **Barra inferior inteligente:** esconde-se quando fazes scroll para baixo e volta a aparecer quando fazes scroll para cima (também no topo, no fim da página e ao tocar num separador).
 - O cartão **Arquivo de anexos** passou para o fim da página Despesas.
