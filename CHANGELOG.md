@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## Versão 1.0.10
+- **Gráfico de percentagem** (Início/Despesas, Resumo e Dashboard): anéis com a participação de cada categoria, numa só fila, centrados e ajustados ao cartão. Seguem a criança e o mês escolhidos (ou o ano, com o título "Participação no total anual").
+- A escolha de criança passa a ser comum a Despesas, Dashboard e Início.
+- O gráfico também vai nos PDF, Excel e HTML exportados.
+
 ## Versão 1.0.9
 - A secção **Notificações** (Configurações) aparece fechada e abre ao tocar no título.
 
