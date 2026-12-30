@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Versão 1.0.13
+- **Exportar:** no popup de exportação, a lista de meses passa a ter a opção "Todos os meses" (por defeito), que exporta o ano inteiro.
+
 ## Versão 1.0.12
 - **Categoria "Outros":** ao escolher "Outros" na janela de categoria, o botão transforma-se numa caixa de texto onde escreves a categoria pretendida (confirmas com OK ou Enter). O nome aparece na lista de despesas e no Excel; os totais e gráficos continuam a agrupar em "Outros".
 
