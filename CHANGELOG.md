@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Versão 1.0.14
+- **Correção:** a barra inferior já não fica a flutuar depois de escrever. Enquanto um campo de texto está ativo (teclado aberto) a barra fica escondida e, ao fechar o teclado, a página volta à posição normal.
+- Ao escolher "Outros" na categoria, as restantes categorias escondem-se e fica só a caixa de texto com o OK, para o teclado não tapar a janela.
+
 ## Versão 1.0.13
 - **Exportar:** no popup de exportação, a lista de meses passa a ter a opção "Todos os meses" (por defeito), que exporta o ano inteiro.
 
