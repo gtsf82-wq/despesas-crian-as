@@ -37,12 +37,13 @@ return`<div class="hm">${yl()}${mnav()}<button class="cta" data-a="new"><span cl
 function rList(){const L=S.items.filter(i=>i.d.slice(0,7)==S.m&&(S.f<0||i.k==S.f||i.k==3)).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
 const tot=S.f<0?sum(L):kt(L)[S.f],nF=S.items.reduce((n,i)=>n+(i.f?i.f.length:0),0);
 return`${yl()}${mnav()}<div class="chips"><button data-a="f" data-f="-1" class="${S.f<0?"a":""}">Todas</button>${S.kids.map((k,x)=>`<button data-a="f" data-f="${x}" class="${S.f==x?"a":""}">${esc(k.n)}</button>`).join("")}</div>
-<div class="tot" style="margin:0 0 14px"><small class="l">Total</small><b>${E(tot)}</b></div>${L.length?`<div class="pn">${L.map(row).join("")}</div>`:`<div class="empty">Sem despesas neste mês.</div>`}<button class="arq" data-a="aro" style="margin:18px 0 0"><span class="aic">${ARF}</span><span class="tn"><b>Arquivo de anexos</b><small>${nF} ${nF==1?"ficheiro":"ficheiros"} organizados</small></span><span class="chv">›</span></button>`}
+<div class="tot" style="margin:0 0 14px"><small class="l">Total</small><b>${E(tot)}</b></div>${L.length?partSc(0,1):""}${L.length?`<div class="pn">${L.map(row).join("")}</div>`:`<div class="empty">Sem despesas neste mês.</div>`}<button class="arq" data-a="aro" style="margin:18px 0 0"><span class="aic">${ARF}</span><span class="tn"><b>Arquivo de anexos</b><small>${nF} ${nF==1?"ficheiro":"ficheiros"} organizados</small></span><span class="chv">›</span></button>`}
 const PC2=["#F6B8C8","#F9C99B","#F7E3A1","#C9E4A8","#A8DDBB","#A5DDD6","#A9D4F0","#B7C5F2","#CDBAF0","#E8B9EA","#F2B5D6","#D5C7B0"];
 function rRes(){const L=S.items.filter(i=>i.d.slice(0,4)==S.yr),mt=MS.map((_,m)=>sum(L.filter(i=>+i.d.slice(5,7)==m+1))),mx=Math.max(...mt,1),t=kt(L),tm=Math.max(...t,1);
 return`<h1>Resumo</h1>${yrBar()}
 <div class="tot" style="margin:0"><small class="l">Total do ano</small><b>${E(sum(L))}</b></div>
 <div class="sec">Por mês</div><div class="pn" style="padding:16px 10px"><div class="bars">${mt.map((v,m)=>`<div class="bc"><div class="tk"><i style="height:${v/mx*100}%;background:${PC2[m]}"></i></div><span>${MS[m].slice(0,1)}</span></div>`).join("")}</div></div>
+${partSc(0)}
 <div class="sec">Por criança</div><div class="pn">${S.kids.map((k,x)=>br(esc(k.n),t[x],tm,k.c)).join("")}</div>
 <div class="sec">Por categoria</div>${catRows(L)}
 <div class="sec">Por estado</div>${stCards(L)}`}
@@ -57,12 +58,13 @@ stk=MS.map((_,i)=>{let y=106;return CATS.map((c,x)=>{const v=mo(i).filter(j=>j.c
 cum=[];let c=0;mt.slice(0,nm).forEach(v=>{c+=v;cum.push(c)});
 const cx=Math.max(c,1),pts=cum.map((v,i)=>X(i).toFixed(1)+","+(106-v/cx*96).toFixed(1)),lx=cum.length?X(cum.length-1).toFixed(1):0,
 line=`<polygon points="${X(0).toFixed(1)},106 ${pts.join(" ")} ${lx},106" fill="var(--gs)"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linejoin="round"/><text x="2" y="9">${E(cx)}</text>`+MS.map((_,i)=>lb(i)).join(""),
-sv=h=>`<svg viewBox="0 0 320 130" class="ch">${h}</svg>`,tp=cs[0],pp=tp?Math.round(tp.v/T*100):0;
+sv=h=>`<svg viewBox="0 0 320 130" class="ch">${h}</svg>`,tp=cs[0],pp=tp?Math.round(tp.v/T*100):0,pt=partDash(F,P,A);
 return`<h1>Dashboard</h1>${yrBar()}
 <div class="chips"><button data-a="df" data-f="-1" class="${k<0?"a":""}">Todas</button>${S.kids.map((q,x)=>`<button data-a="df" data-f="${x}" class="${k==x?"a":""}">${esc(q.n)}</button>`).join("")}</div>
 ${!Y.length?`<div class="empty">Sem despesas em ${F.d||F.m?(F.d?p2(F.d)+"-":"")+p2(F.m)+"-":""}${F.y}.</div>`:`<div class="kp"><div><small class="l">Total pago</small><b>${E(T)}</b></div><div><small class="l">Média mensal</small><b>${E(T/nm)}</b></div><div><small class="l">Registos pagos</small><b>${P.length}</b></div><div><small class="l">Em falta</small><b style="color:var(--r)">${E(pend)}</b></div></div>
 <div class="sec">Total por mês</div><div class="pn pc">${sv(bars)}</div>
 <div class="sec">Despesa por categoria</div><div class="pn pc">${sv(stk)}<div class="lg">${cs.map(q=>`<span><i style="background:${CC[q.x]}"></i>${CATS[q.x]}</span>`).join("")}</div></div>
+${pt}
 ${tp?`<div class="sec">Top categorias</div><div class="pn">${cs.map((q,i)=>`<div class="tr"><span class="dot" style="background:${CC[q.x]};margin:0"></span><span class="tn"><b>${i+1}. ${CATS[q.x]}</b><small>${q.n} registo${q.n==1?"":"s"}</small><span class="tbr"><i style="width:${q.v/tp.v*100}%;background:${CC[q.x]}"></i></span></span><span class="am">${E(q.v)}<small style="display:block;text-align:right;font-weight:600;color:var(--mute)">${Math.round(q.v/T*100)}%</small></span></div>`).join("")}</div>`:""}`}`}
 const JP="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",XL="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",EJ="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js",LDC={},ld=u=>LDC[u]||(LDC[u]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{delete LDC[u];no()};document.head.appendChild(s)})),r2=n=>Math.round(n*100)/100;
 function dd(){const F=XF||{k:S.df==null?-1:S.df,y:S.yr,m:0,d:0},k=F.k,A=i=>k<0?i.a:sh(i,k),Y=S.items.filter(i=>i.d.slice(0,4)==F.y&&(!F.m||+i.d.slice(5,7)==F.m)&&(!F.d||+i.d.slice(8,10)==F.d)&&A(i)>0),P=Y.filter(i=>(i.s??0)==0),pend=Y.filter(i=>(i.s??0)!=0).reduce((s,i)=>s+A(i),0),mt=MS.map((_,m)=>P.filter(i=>+i.d.slice(5,7)==m+1).reduce((s,i)=>s+A(i),0)),T=mt.reduce((a,b)=>a+b,0),nw=new Date(),nm=F.m||F.d?1:(F.y==nw.getFullYear()?nw.getMonth()+1:12),cs=CATS.map((c,x)=>{const B=P.filter(i=>i.c==x);return{x,v:B.reduce((s,i)=>s+A(i),0),n:B.length}}).filter(q=>q.v>0).sort((a,b)=>b.v-a.v);return{k,A,Y,P,pend,mt,T,nm,cs,lb:k<0?"Todas as crianças":S.kids[k].n,F,ds:(F.d?p2(F.d)+"-":"")+(F.m?p2(F.m)+"-":"")+F.y}}
@@ -97,6 +99,7 @@ tx(sugg(d),14,y,20,1);y+=7;tx("Dashboard",14,y,11,0,"left",110);y+=8;
 sec("Total por mês",82);pn(82);pic(0,20,y+6,170,69);y+=90;
 doc.setFont("helvetica","normal");doc.setFontSize(8);const L=[[]];let lw=0;d.cs.forEach(q=>{const w=doc.getTextWidth(CATS[q.x])+9;if(lw+w>166){L.push([]);lw=0}L[L.length-1].push([q,lw]);lw+=w});
 const ph=6+69+4+L.length*5+3;sec("Despesa por categoria",ph);pn(ph);pic(1,20,y+6,170,69);L.forEach((ln,k)=>ln.forEach(([q,lx])=>{const ly=y+6+69+5+k*5;doc.setFillColor(CC[q.x]);doc.circle(20+lx+1.5,ly-1,1.2,"F");tx(CATS[q.x],20+lx+4.5,ly,8,0,"left",110)}));y+=ph+8;
+if(d.cs.length){const ptt=d.F.m?"Gráfico de percentagem":"Participação no total anual",hh=40;sec(ptt,hh);pn(hh);const cw=Math.min(28,170/d.cs.length),rs=Math.min(22,cw-3);d.cs.forEach((q,j)=>{const cx=105-d.cs.length*cw/2+j*cw+(cw-rs)/2,cy=y+4;pic(2+j,cx,cy,rs,rs);doc.setFont("helvetica","normal");doc.setFontSize(5.5);doc.splitTextToSize(CATS[q.x],cw-1).slice(0,3).forEach((l,k)=>tx(l,cx+rs/2,cy+rs+4+k*2.6,5.5,0,"center",110))});y+=hh+8}
 if(d.cs.length){const mxv=d.cs[0].v;sec("Top categorias",40);let i=0;while(i<d.cs.length){const fit=Math.max(1,Math.floor((284-y-4)/13)),ch=d.cs.slice(i,i+fit);pn(ch.length*13+4);
 ch.forEach((q,j)=>{const yy=y+2+j*13;doc.setFillColor(CC[q.x]);doc.circle(20,yy+5,1.6,"F");tx((i+j+1)+". "+CATS[q.x],25,yy+5,10,1);tx(q.n+" registo"+(q.n==1?"":"s"),25,yy+9,7.5,0,"left",110);doc.setFillColor(226,231,238);doc.roundedRect(25,yy+10.5,110,1.6,.8,.8,"F");doc.setFillColor(CC[q.x]);doc.roundedRect(25,yy+10.5,Math.max(1.6,110*q.v/mxv),1.6,.8,.8,"F");tx(pe(q.v),190,yy+6,10,1,"right");tx(Math.round(q.v/d.T*100)+"%",190,yy+10.5,8,0,"right",110)});
 y+=ch.length*13+10;i+=fit;if(i<d.cs.length){doc.addPage();y=20}}}
@@ -109,6 +112,7 @@ put(["Total pago",r2(d.T)]);put(["Média mensal",r2(d.T/d.nm)]);put(["Registos p
 put(["Total por mês"],1,13);let r0=r;put(["Mês","Total pago"],1);d.mt.forEach((v,m)=>put([MS[m],r2(v)]));pic(0,480,195,3,r0);r++;
 put(["Despesa por categoria"],1,13);put(["Mês",...d.cs.map(q=>CATS[q.x])],1);MS.forEach((n,m)=>put([n,...d.cs.map(q=>r2(d.P.filter(i=>+i.d.slice(5,7)==m+1&&i.c==q.x).reduce((s,i)=>s+d.A(i),0)))]));pic(1,480,195,0,r+1);r+=12;
 if(d.cs.length){put(["Top categorias"],1,13);put(["#","Categoria","Registos","Total","%"],1);d.cs.forEach((q,i)=>put([i+1,CATS[q.x],q.n,r2(q.v),r2(q.v/d.T*100)]));r++}
+if(d.cs.length){put([d.F.m?"Gráfico de percentagem":"Participação no total anual"],1,13);put(["Categoria","Total","%"],1);d.cs.forEach(q=>put([CATS[q.x],r2(q.v),r2(q.v/d.T*100)]));r++}
 
 const w3=wb.addWorksheet("Dados",{state:"hidden"}),js=snap(d);for(let i=0;i<js.length;i+=30000)w3.addRow([js.slice(i,i+30000)]);
 const w2=wb.addWorksheet("Despesas");w2.addRow(["Data","Criança","Categoria","Estado","Via de pagamento","Valor","Nota"]).font={bold:true};d.Y.slice().sort((a,b)=>a.d.localeCompare(b.d)).forEach(i=>w2.addRow([i.d,kn(i.k),CATS[i.c],ST[i.s??0][0],i.v==null?"":VIA[i.v],r2(d.A(i)),i.t||""]));
@@ -172,7 +176,7 @@ HELP.forEach(s=>{nd(20);f(1,15,[63,127,200]);doc.text(cl(s[0]),14,y);y+=8;
 s[1].forEach(l=>{if(l.startsWith("## ")){nd(14);y+=2;f(1,11,[20,20,20]);doc.text(cl(l.slice(3)),14,y);y+=6}else{const b=l.startsWith("- "),t=cl(b?l.slice(2):l),ln=doc.splitTextToSize(t,b?172:182);f(0,10,[40,40,40]);ln.forEach((x,i)=>{nd(6);if(b&&i==0){doc.setFillColor(63,127,200);doc.circle(16.5,y-1.2,.8,"F")}doc.text(x,b?21:14,y);y+=5.2});y+=b?1.2:2.2}});y+=5});
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);f(0,8,[140,140,140]);doc.text("Página "+i+" de "+n,105,290,{align:"center"})}
 await saveAny("Guia Despesas das crianças.pdf",doc.output("arraybuffer"));m.textContent="Exportado."}catch(e){m.textContent=e&&e.name=="AbortError"?"":"Não foi possível exportar"+(e&&e.message?": "+String(e.message).slice(0,80):e&&e.type=="error"?": não foi possível carregar a biblioteca. Verifica a ligação à internet":"")+"."}}
-function rSet(){const h=S.stab=="h";return`<h1>Configurações</h1><div class="sg two" style="margin:36px 0 2px">${[["g","Geral"],["h","Ajuda"]].map(t=>`<button data-a="stab" data-v="${t[0]}" class="${(h?"h":"g")==t[0]?"a":""}">${t[1]}</button>`).join("")}</div>${h?rHelp():rSetG()}<div class="ver">Versão 1.0.9<br>Desenvolvedor: Le Mag</div>`}
+function rSet(){const h=S.stab=="h";return`<h1>Configurações</h1><div class="sg two" style="margin:36px 0 2px">${[["g","Geral"],["h","Ajuda"]].map(t=>`<button data-a="stab" data-v="${t[0]}" class="${(h?"h":"g")==t[0]?"a":""}">${t[1]}</button>`).join("")}</div>${h?rHelp():rSetG()}<div class="ver">Versão 1.0.10<br>Desenvolvedor: Le Mag</div>`}
 function rSetG(){return`<div class="set"><div class="sec" style="margin-top:20px">Nomes das crianças</div><div class="nr">${S.kids.map((k,x)=>`<input data-a="kn" data-k="${x}" value="${/^Criança \d$/.test(k.n)?"":esc(k.n)}" placeholder="Criança ${x+1}" maxlength="24" aria-label="Nome ${x+1}">`).join("")}</div>
 <div class="sec">Aspeto</div><div class="sg">${[["light","Claro"],["dark","Escuro"],["black","Escuro puro"]].map(t=>`<button data-a="th" data-v="${t[0]}" class="${S.theme==t[0]?"a":""}">${t[1]}</button>`).join("")}</div>
 <div class="sec">Transparência</div><div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="13" height="12" rx="3"/><rect x="8" y="4" width="13" height="12" rx="3"/></svg><div class="gr"><input id="gl" type="range" min="0" max="100" step="1" value="${S.op??25}" aria-label="Transparência"><div class="tk2">${[0,25,50,75,100].map(p=>`<span style="left:calc(26px + (100% - 52px)*${p/100})">${p}</span>`).join("")}</div></div><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="13" height="12" rx="3"/><rect x="8" y="4" width="13" height="12" rx="3"/></svg></div><div class="sec">Exportar</div><div class="sg up"><button data-a="exp" data-t="pdf">PDF</button><button data-a="exp" data-t="xls">EXCEL</button><button data-a="exp" data-t="html">HTML</button></div><p class="nt" id="em"></p>
@@ -236,12 +240,12 @@ if(a=="tab"){S.view=d.v;render()}
 else if(a=="new")openSheet(0);else if(a=="edit")openSheet(+d.id);else if(a=="close")close();
 else if(a=="pm"||a=="nm"){const[y,m]=S.m.split("-"),dt=new Date(+y,m-1+(a=="pm"?-1:1),1);S.m=mk(dt);render()}
 else if(a=="py"||a=="ny"){S.yr+=a=="py"?-1:1;render()}
-else if(a=="f"){S.f=+d.f;render()}
-else if(a=="kid"){S.f=+d.k;S.view="list";render()}
+else if(a=="f"){S.f=+d.f;S.df=S.f;render()}
+else if(a=="kid"){S.f=+d.k;S.df=S.f;S.view="list";render()}
 else if(a=="yi"){const x=b.parentNode;x.scrollTo({left:b.offsetLeft-(x.id=="mr"?0:(x.clientWidth-b.offsetWidth)/2),behavior:"smooth"})}
 else if(a=="ym"){S.m=(+S.m.slice(0,4)+ +d.n)+S.m.slice(4);render()}
 else if((a=="pyr"||a=="pclose")&&Date.now()-PPT<600){}
-else if(a=="pyr"){S.m=d.y+S.m.slice(4);$("#pp").hidden=true;document.body.classList.remove("lp");render()}
+else if(a=="pyr"){S.m=d.y+S.m.slice(4);S.sc="m";S.yr=+d.y;$("#pp").hidden=true;document.body.classList.remove("lp");render()}
 else if(a=="pclose"){$("#pp").hidden=true;document.body.classList.remove("lp")}
 else if(a=="exp")openExp(d.t);
 else if(a=="xk"){const g=b.parentNode;g.dataset.v=d.v;[...g.children].forEach(c=>c.classList.toggle("a",c==b))}
@@ -251,7 +255,7 @@ else if(a=="impgo"&&IMP){const ids=new Set(S.items.map(x=>x.id));IMP.nw.forEach(
 else if(a=="stab"){S.stab=d.v;render()}
 else if(a=="hpdf")expHelp();
 else if(a=="th"){S.theme=d.v;render()}
-else if(a=="df"){S.df=+d.f;render()}
+else if(a=="df"){S.df=+d.f;S.f=S.df;render()}
 else if(a=="att")openAtt();
 else if(a=="ad"){AT.splice(+d.i,1);rAt()}
 else if(a=="ao")openAt(+d.i);
@@ -284,7 +288,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
 document.addEventListener("contextmenu",e=>{if(e.target.closest("#yl"))e.preventDefault()});
 function openYears(){PPT=Date.now();try{getSelection().removeAllRanges()}catch(x){}const y=+S.m.slice(0,4);let h="";for(let i=2020;i<=2041;i++)h+=`<button data-a="pyr" data-y="${i}" class="${i==y?"a":""}">${i}</button>`;$("#pp").innerHTML=`<div class="bd" data-a="pclose"></div><div class="pop"><h2 style="margin:0 0 12px;font-size:20px">Escolher ano</h2><div class="pg">${h}</div></div>`;$("#pp").hidden=false}
 let YT;const near=b=>{const L=b.id=="mr",c=b.getBoundingClientRect(),m=L?c.left:c.left+c.width/2;let n=null,bd=1e9;for(const x of b.querySelectorAll(".yi")){const r=x.getBoundingClientRect(),d=Math.abs((L?r.left:r.left+r.width/2)-m);if(d<bd){bd=d;n=x}}return n};
-document.addEventListener("scroll",e=>{const b=e.target;if(!b||(b.id!="yr"&&b.id!="mr"))return;const n=near(b);b.querySelectorAll(".yi").forEach(x=>x.classList.toggle("a",x==n));if(b.id=="mr"&&n){const e2=$("#yl");if(e2)e2.textContent=n.dataset.m.slice(0,4)}clearTimeout(YT);YT=setTimeout(()=>{const q=near(b);if(q){if(b.id=="yr"){if(+q.dataset.y!=S.yr){S.yr=+q.dataset.y;render()}}else{const mm=q.dataset.m;if(mm!=S.m){S.m=mm;render()}}}},150)},true);
+document.addEventListener("scroll",e=>{const b=e.target;if(!b||(b.id!="yr"&&b.id!="mr"))return;const n=near(b);b.querySelectorAll(".yi").forEach(x=>x.classList.toggle("a",x==n));if(b.id=="mr"&&n){const e2=$("#yl");if(e2)e2.textContent=n.dataset.m.slice(0,4)}clearTimeout(YT);YT=setTimeout(()=>{const q=near(b);if(q){if(b.id=="yr"){if(+q.dataset.y!=S.yr){S.yr=+q.dataset.y;S.sc="y";render()}}else{const mm=q.dataset.m;if(mm!=S.m){S.m=mm;S.sc="m";S.yr=+mm.slice(0,4);render()}}}},150)},true);
 document.addEventListener("beforeinput",e=>{if(e.target.id=="fa")e.target.dataset.d=e.target.value.replace(/\D/g,"")});
 document.addEventListener("input",e=>{if(e.target.id=="fa"){const el=e.target,old=el.dataset.d||"";let q=el.value.replace(/\D/g,"");if(e.inputType&&e.inputType.startsWith("delete")&&q===old)q=old.slice(0,-1);q=q.replace(/^0+/,"").slice(0,9);el.value=q?fm(+q/100):""}});
 document.addEventListener("input",e=>{if(e.target.id=="gl"){S.op=+e.target.value;document.documentElement.style.setProperty("--gl",S.op);save()}});
@@ -296,4 +300,4 @@ if(y<=2||y>=mx-2||dy<-4)tb.classList.remove("oc");else if(dy>4&&mx-y>2)tb.classL
 if(Math.abs(dy)>4||y<=2)ly=y};
 window.addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
 window.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tb"))tb.classList.remove("oc")},true)})();
-render();
+try{render()}catch(e){}
