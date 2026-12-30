@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Versão 1.0.15
+- **Pré-visualização de ficheiros:** os anexos abrem numa janela dentro da app (sem sair dela), com Fechar e Guardar. PDF com todas as páginas, imagens com zoom por toque, vídeo, áudio e texto. Outros tipos mostram um aviso e podem ser guardados.
+
 ## Versão 1.0.14
 - **Correção:** a barra inferior já não fica a flutuar depois de escrever. Enquanto um campo de texto está ativo (teclado aberto) a barra fica escondida e, ao fechar o teclado, a página volta à posição normal.
 - Ao escolher "Outros" na categoria, as restantes categorias escondem-se e fica só a caixa de texto com o OK, para o teclado não tapar a janela.
