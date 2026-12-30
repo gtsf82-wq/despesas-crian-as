@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Versão 1.0.9
+- A secção **Notificações** (Configurações) aparece fechada e abre ao tocar no título.
+
 ## Versão 1.0.8
 - **Notificações** (Configurações): lembrete mensal, despesas por pagar, lembrete para registar despesas (dia da semana) e relatório anual, com hora à escolha. Botões Ativar notificações e Enviar teste.
 - **Lembretes no Calendário:** gera um ficheiro .ics para o Calendário do iPhone avisar à hora certa, mesmo com a app fechada.
