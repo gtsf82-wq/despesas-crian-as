@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Versão 1.0.16
+- A barra de menu inferior fica mais baixa no ecrã.
+
 ## Versão 1.0.15
 - **Pré-visualização de ficheiros:** os anexos abrem numa janela dentro da app (sem sair dela), com Fechar e Guardar. PDF com todas as páginas, imagens com zoom por toque, vídeo, áudio e texto. Outros tipos mostram um aviso e podem ser guardados.
 

@@ -68,6 +68,7 @@ button.tr{cursor:pointer}
 .tb{transition:transform .3s ease}
 .tb.oc{transform:translateY(calc(100% + 40px))}
 body.kb .tb{display:none}
+body .tb{bottom:calc(env(safe-area-inset-bottom,0px) - 4px)}
 .tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sh{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
