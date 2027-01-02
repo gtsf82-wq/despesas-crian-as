@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Versão 1.0.17
+- O título principal fica um pouco mais baixo e o resto do ecrã Início ajusta-se para continuar a caber sem scroll.
+
 ## Versão 1.0.16
 - A barra de menu inferior fica mais baixa no ecrã.
 
